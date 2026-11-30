@@ -1,0 +1,2 @@
+xcolliders = []
+ycolliders = []
