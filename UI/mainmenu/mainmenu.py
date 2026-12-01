@@ -7,6 +7,7 @@ from player import playercache
 from player import stats
 from enemies.enemies import enemies
 from enemies.bullet import bullets
+from . import runMenu
 
 
 gold = (71,45,0)
@@ -20,18 +21,21 @@ class mainmenu:
     Gamename=pygame.font.Font('assets/PixelifySans.ttf', 150)
     Title = Gamename.render("Ascend", 1, (212, 175, 55))
     surface.blit(Title, (400-Title.get_width()/2, -20))
-    def startgame():
+    def startgame(screen):
+        menucache.lastmenu = menucache.currentmenu
+        menucache.currentMenuRef = runMenu.runMenu
+        menucache.currentmenu = runMenu.runMenu()
         stats.Player = stats.stats()
         playercache.cache=playercache.PCache()
         bullets.clear()
         enemies.enemies.clear()
-        menucache.menu=False
+        #menucache.menu=False
 
     startbutton = Button("PLAY", startgame, 400, 150, 'assets/button.png',gold, 420,150)
     surface.blit(startbutton.texture, (startbutton.x, startbutton.y))
     buttons.append(startbutton)
 
-    def openRecords():
+    def openRecords(screen):
         menucache.lastmenu = menucache.currentmenu
         menucache.currentmenu = leaderboardMenu()
     
@@ -39,7 +43,7 @@ class mainmenu:
     surface.blit(recordButton.texture, (recordButton.x, recordButton.y))
     buttons.append(recordButton)
 
-    def openSettings():
+    def openSettings(screen):
         menucache.lastmenu = menucache.currentmenu
         menucache.currentmenu = settingsMenu()
         
@@ -47,7 +51,7 @@ class mainmenu:
     surface.blit(settingsButton.texture, (settingsButton.x, settingsButton.y))
     buttons.append(settingsButton)
 
-    def quit():
+    def quit(screen):
         return "QUIT"
     exitButton = Button("QUIT", quit, 400, 600, 'assets/button.png',gold, 420,150)
     surface.blit(exitButton.texture, (exitButton.x, exitButton.y))

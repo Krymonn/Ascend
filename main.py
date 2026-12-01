@@ -12,6 +12,7 @@ from UI.mainmenu.menucache import menucache
 from UI.mainmenu import mainmenuevents
 from UI.mainmenu.Settings import settingsMenu
 from UI.mainmenu.mainmenu import mainmenu
+from UI.mainmenu.intro import intro
 
 import tracemalloc
 
@@ -40,16 +41,22 @@ menucache.settings = settingsMenu.settingsMenu
 # to niby optymalizuje surface'y :)
 attacks.sword = attacks.sword.convert_alpha()
 
+
 while running:
 
 
     dt = clock.tick()
 
     if menucache.menu:
-        screen.blit(menucache.currentmenu.surface, (0,0))
+        if menucache.intro:
+            introsurf = intro(dt)
+            screen.blit(introsurf.surface, (0,0))
+        else:
+            screen.blit(menucache.currentmenu.surface, (0,0))
+            running = mainmenuevents.MenuEvents(screen)
         pygame.display.update()
 
-        running = mainmenuevents.MenuEvents()
+        
 
     else:
         
@@ -93,7 +100,6 @@ for stat in snapshot.statistics("lineno")[:20]:
 
 print("Average fps: ",frames/(time/1000))
 pygame.quit()
-
 
 
 

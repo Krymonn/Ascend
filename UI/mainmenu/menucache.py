@@ -5,3 +5,10 @@ class menucache:
     menu = True
     currentSettingsMenu = 0
     FPSwidth = 4
+    MusicWidth = 0
+    SFXWidth = 0
+    currentMenuRef = 0
+    runname = ""
+    intro = True
+    introVisibility = 1
+    

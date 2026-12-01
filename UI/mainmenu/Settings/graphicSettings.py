@@ -25,13 +25,13 @@ class graphicSettings:
         self.surface.blit(Title, (20, 10))
         pygame.draw.rect(self.surface, (200,200,200), (220,20,30,30), menucache.menucache.FPSwidth)
     
-        def changeGFX():
+        def changeGFX(screen):
             if(menucache.menucache.FPSwidth==4):
                 menucache.menucache.FPSwidth = 0
-                settings.Settings.lockedFPS=False
+                settings.Settings.lockedFPS=True
             else:
                 menucache.menucache.FPSwidth=4
-                settings.Settings.lockedFPS=True
+                settings.Settings.lockedFPS=False
             
             menucache.menucache.currentmenu = menucache.menucache.settings()
     

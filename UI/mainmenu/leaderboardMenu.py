@@ -12,7 +12,7 @@ class leaderboardMenu:
     Title = Gamename.render("Records", 1, (200, 200, 200))
     surface.blit(Title, (400-Title.get_width()/2, -20))
 
-    def exit():
+    def exit(screen):
         menucache.currentmenu=menucache.lastmenu
     exitButton = Button("EXIT", exit, 400, 600, 'assets/button.png',gold, 420,150)
     surface.blit(exitButton.texture, (exitButton.x, exitButton.y))

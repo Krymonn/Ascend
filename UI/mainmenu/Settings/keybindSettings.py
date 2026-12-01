@@ -24,7 +24,7 @@ class keybindSettings:
         Title = font.render("Sprint", 1, (200, 200, 200))
         self.surface.blit(Title, (20, 10))
         pygame.draw.rect(self.surface, (200,200,200), (220,20,30,30), menucache.menucache.FPSwidth)
-        def changeGFX():
+        def changeGFX(screen):
             if(menucache.menucache.FPSwidth==4):
                 menucache.menucache.FPSwidth = 0
                 settings.Settings.lockedFPS=False
@@ -40,7 +40,7 @@ class keybindSettings:
         Title = font.render("Up", 1, (200, 200, 200))
         self.surface.blit(Title, (20, 60))
         pygame.draw.rect(self.surface, (200,200,200), (220,70,30,30), menucache.menucache.FPSwidth)
-        def changeGFX():
+        def changeGFX(screen):
             if(menucache.menucache.FPSwidth==4):
                 menucache.menucache.FPSwidth = 0
                 settings.Settings.lockedFPS=False
