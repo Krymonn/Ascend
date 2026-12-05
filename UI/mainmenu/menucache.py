@@ -10,5 +10,6 @@ class menucache:
     currentMenuRef = 0
     runname = ""
     intro = True
-    introVisibility = 1
+    introVisibility = 0
+    gamenamefont = 0
     

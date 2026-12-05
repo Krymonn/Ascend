@@ -17,8 +17,5 @@ def debug(dt, screen):
     # debug menu
     
     tekst = font.render("X: "+str(round(stats.Player.posx,2))+" | Y: "+str(round(stats.Player.posy,2))+" FPS: "+str(playercache.cache.fps) + " | Score: "+str(stats.Player.difficulty*2), True, (255,255,255))
-    for i in range(len(playercache.cache.objects)):
-        screen.blit(font.render(objects[i].name+": "+str(len(playercache.cache.objects[0])),True, (255,255,255)), (10,i*10+40))
-    tekst2 = font.render("Objects: ", True, (255,255,255))
+
     screen.blit(tekst, (10,10))
-    screen.blit(tekst2, (10,25))

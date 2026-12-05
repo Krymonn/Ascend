@@ -1,6 +1,7 @@
 import pygame
 from .button import Button
 from UI.mainmenu import menucache
+from UI.mainmenu.Settings import settings
 
 gold = (71,45,0)
 
@@ -23,7 +24,7 @@ class runMenu:
     def __init__(self):
         self.surface = pygame.Surface((800,800))
         self.buttons = []
-        Gamename=pygame.font.Font('assets/PixelifySans.ttf', 60)
+        Gamename=menucache.menucache.gamenamefont
         
         Title = Gamename.render("Enter run name:", 1, (200, 200, 200))
         self.surface.blit(Title, (400-Title.get_width()/2, 200))
@@ -53,6 +54,8 @@ class runMenu:
                             shifting=True
                         elif event.key == pygame.K_RETURN:
                             entering=False
+                    screen.blit(menucache.menucache.currentmenu.surface, (0,0))
+                    pygame.display.update()
                     if event.type==pygame.KEYUP:
                         if event.key == pygame.K_LSHIFT:
                             shifting=False
@@ -60,8 +63,7 @@ class runMenu:
                         entering = False
                 
                 #menucache.menucache.currentMenu = menucache.menucache.currentMenuRef()
-                screen.blit(menucache.menucache.currentmenu.surface, (0,0))
-                pygame.display.update()
+                
 
         pygame.draw.rect(self.surface, (100,100,100), (100,300,600,50))
         text = runname.render(menucache.menucache.runname, 1, (200,200,200))
@@ -75,12 +77,15 @@ class runMenu:
         def Run(screen):
             menucache.menucache.currentmenu=menucache.menucache.lastmenu
             menucache.menucache.menu=False
+            settings.Settings.runname = menucache.menucache.runname
+            menucache.menucache.runname=""
         exitButton = Button("RUN", Run, 400, 475, 'assets/button.png',gold, 420,150)
         self.surface.blit(exitButton.texture, (exitButton.x, exitButton.y))
         self.buttons.append(exitButton)
 
         def exit(screen):
             menucache.menucache.currentmenu=menucache.menucache.lastmenu
+            menucache.menucache.runname = ""
         exitButton = Button("EXIT", exit, 400, 625, 'assets/button.png',gold, 420,150)
         self.surface.blit(exitButton.texture, (exitButton.x, exitButton.y))
         self.buttons.append(exitButton)

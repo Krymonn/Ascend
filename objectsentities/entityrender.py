@@ -5,9 +5,8 @@ from .objectlist import objects
 def entityrender(surface):
 
     surf = surface
-    for i in range(len(playercache.cache.objects)):
-        for j in range(len(playercache.cache.objects[i])):
-            pygame.draw.rect(surface, objects[i].color, (playercache.cache.objects[i][j][0], playercache.cache.objects[i][j][1], objects[i].width, objects[i].height))
+    for object in playercache.cache.objects:
+        pygame.draw.rect(surface, object.color, (object.posx, object.posy, object.width, object.height))
             
 
     return surf

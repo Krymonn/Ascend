@@ -1,4 +1,10 @@
 from .barrel import barrel
+from .chest import chest
 objects = [
-    barrel()   
+    barrel,
+    chest
+]
+objectRNG = [
+    70,
+    100
 ]

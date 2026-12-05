@@ -38,9 +38,10 @@ playercache.cache.roomsurf = rooms[0][0]()
 menucache.currentmenu = mainmenu()
 menucache.settings = settingsMenu.settingsMenu
 
+
 # to niby optymalizuje surface'y :)
 attacks.sword = attacks.sword.convert_alpha()
-
+menucache.gamenamefont = pygame.font.Font('assets/PixelifySans.ttf', 60)
 
 while running:
 
@@ -50,10 +51,12 @@ while running:
     if menucache.menu:
         if menucache.intro:
             introsurf = intro(dt)
+            screen.fill((0,0,0))
             screen.blit(introsurf.surface, (0,0))
         else:
             screen.blit(menucache.currentmenu.surface, (0,0))
             running = mainmenuevents.MenuEvents(screen)
+        
         pygame.display.update()
 
         

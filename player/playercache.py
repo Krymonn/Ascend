@@ -17,7 +17,7 @@ class PCache:
     currentroomy = -375
     roomcomplete = False
             # koordynaty objektów
-    objects = [[]]
+    objects = []
     lastdoor = 0
     w = False
     a = False

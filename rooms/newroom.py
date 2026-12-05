@@ -4,7 +4,7 @@ from player import playercache
 import random
 import pygame
 from enemies.enemies import enemies
-from objectsentities.objectlist import objects
+from objectsentities.objectlist import *
 from enemies.bullet import bullets
 from render.Collisions.colliders import *
 
@@ -21,7 +21,7 @@ def newroom(newroomtype, collideddoor, currentroomy, currentroomx, currentroomty
     xcolliders.clear()
     ycolliders.clear()
 
-    playercache.cache.objects = [[]]
+    playercache.cache.objects = []
     match(collideddoor[1]):
         case "L":
             stats.Player.posx -= 375
@@ -68,11 +68,20 @@ def newroom(newroomtype, collideddoor, currentroomy, currentroomx, currentroomty
     
     ilezrobiono = 0
     while ilezrobiono<ileobiektow:
+
         collides=False
         x,y = random.randint(150, rooms[newroomtype][1]-150), random.randint(150, rooms[newroomtype][2]-150)
-        objekt = pygame.Rect((x,y,objects[0].width, objects[0].height))
-        for j in range(len(playercache.cache.objects)):
-            if(objekt.collideobjects(playercache.cache.objects[j])!=None):
+
+        ktoryobiekt = random.randint(0,100)
+        for i in range(len(objectRNG)):
+            if ktoryobiekt<=objectRNG[i]:
+                ktoryobiekt = i
+                break
+        chosenObject = objects[ktoryobiekt](x, y)
+        objekt = pygame.Rect((x,y,chosenObject.width, chosenObject.height))
+        for objekt2 in playercache.cache.objects:
+            print(objekt2.posx, objekt2.posy, objekt2.width, objekt2.height)
+            if(objekt.collideobjects([(objekt2.posx, objekt2.posy, objekt2.width, objekt2.height)])!=None):
                 collides=True
                 break
         if collides==False:
@@ -86,9 +95,9 @@ def newroom(newroomtype, collideddoor, currentroomy, currentroomx, currentroomty
             continue
         else:
             ilezrobiono += 1
-            playercache.cache.objects[0].append([x,y,objects[0].width, objects[0].height])
-            ycolliders.extend([pygame.Rect(x+1, y, objects[0].width-2, 1), pygame.Rect(x+1, y+objects[0].height, objects[0].width-2, 1)])
-            xcolliders.extend([pygame.Rect(x, y+1, 1, objects[0].height-2), pygame.Rect(x+objects[0].width, y+1, 1, objects[0].height-2)])
+            playercache.cache.objects.append(chosenObject)
+            ycolliders.extend([pygame.Rect(x+1, y, chosenObject.width-2, 1), pygame.Rect(x+1, y+chosenObject.height, chosenObject.width-2, 1)])
+            xcolliders.extend([pygame.Rect(x, y+1, 1, chosenObject.height-2), pygame.Rect(x+chosenObject.width, y+1, 1, chosenObject.height-2)])
 
 
     # losowanie pozycji mobów
@@ -102,8 +111,8 @@ def newroom(newroomtype, collideddoor, currentroomy, currentroomx, currentroomty
             ktoryEnemy = random.randint(0, len(enemies.enemytypes[stats.Player.difficultyLevel])-1)
             x,y = random.randint(150, rooms[newroomtype][1]-150), random.randint(150, rooms[newroomtype][2]-150)
             enemy = pygame.Rect((x,y,enemies.enemytypes[stats.Player.difficultyLevel][ktoryEnemy].width, enemies.enemytypes[stats.Player.difficultyLevel][ktoryEnemy].height))
-            for j in range(len(playercache.cache.objects)):
-                if(enemy.collideobjects(playercache.cache.objects[j])!=None):
+            for objekt2 in playercache.cache.objects:
+                if(enemy.collideobjects([(objekt2.posx, objekt2.posy, objekt2.width, objekt2.height)])!=None):
                     collides=True
                     break
             if collides==False:

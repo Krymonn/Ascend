@@ -3,6 +3,7 @@ class Settings:
     Music = True
     SFX = True
     MaxFPS = 1000
+    runname = ""
     
     
     
